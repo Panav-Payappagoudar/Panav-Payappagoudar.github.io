@@ -22,12 +22,6 @@ appearance:
   default_theme: "light" # light | dark | sepia
 
 nav:
-  - title: "Writing"
-    url: "/"
-  - title: "Archive"
-    url: "/archive/"
-  - title: "Topics"
-    url: "/tags/"
   - title: "About"
     url: "/about/"
 

@@ -24,16 +24,6 @@ layout: default
   </div>
 </section>
 
-{% if site.posts.size > 0 and site.tags.size > 0 %}
-  <div class="topic-bar" id="home-tag-filters" role="group" aria-label="Filter by topic">
-    <button type="button" class="topic-filter-btn is-active" data-filter="all">All</button>
-    {% assign sorted_tags = site.tags | sort %}
-    {% for tag in sorted_tags limit: 8 %}
-      <button type="button" class="topic-filter-btn" data-filter="{{ tag[0] | slugify }}">{{ tag[0] }}</button>
-    {% endfor %}
-  </div>
-{% endif %}
-
 <section id="home-post-list" aria-label="Posts">
   {% if site.posts.size == 0 %}
     <p class="empty-state">No posts published yet.</p>
