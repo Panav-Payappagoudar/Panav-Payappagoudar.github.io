@@ -1,0 +1,20 @@
+---
+layout: null
+---
+[
+  {% for post in site.posts %}
+    {% assign words = post.content | strip_html | number_of_words %}
+    {% assign mins = words | plus: 219 | divided_by: 220 %}
+    {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+    {
+      "title": {{ post.title | jsonify }},
+      "url": {{ post.url | relative_url | jsonify }},
+      "date": {{ post.date | date: "%b %-d, %Y" | jsonify }},
+      "readingTime": {{ mins | append: " min read" | jsonify }},
+      "tags": {{ post.tags | jsonify }},
+      "categories": {{ post.categories | jsonify }},
+      "excerpt": {{ post.description | default: post.subtitle | default: post.excerpt | strip_html | strip_newlines | truncatewords: 36 | jsonify }},
+      "content": {{ post.content | strip_html | strip_newlines | truncatewords: 220 | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+]

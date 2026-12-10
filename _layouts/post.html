@@ -1,0 +1,113 @@
+---
+layout: default
+---
+
+<article itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="article-header">
+    <div class="article-kicker">
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span aria-hidden="true">&middot;</span>
+      <span>{% include reading-time.html content=content %}</span>
+      {% if page.categories and page.categories.size > 0 %}
+        <span aria-hidden="true">&middot;</span>
+        <span class="post-badge">{{ page.categories.first }}</span>
+      {% endif %}
+    </div>
+
+    <h1 class="article-title" itemprop="headline">{{ page.title }}</h1>
+
+    {% assign subtitle = page.subtitle | default: page.description %}
+    {% if subtitle %}
+      <p class="article-subtitle">{{ subtitle }}</p>
+    {% endif %}
+
+    <div class="byline">
+      <div class="avatar-monogram" aria-hidden="true">P.</div>
+      <div class="byline-meta">
+        <span class="byline-name" itemprop="author" itemscope itemtype="https://schema.org/Person">
+          <span itemprop="name">{{ page.author | default: site.author.name }}</span>
+        </span>
+        <span class="byline-details">
+          {% if site.author.website and site.author.website != "" %}
+            <a href="{{ site.author.website }}" target="_blank" rel="noopener noreferrer">panav.xyz</a>
+          {% endif %}
+          {% if page.updated %}
+            &middot; Updated {{ page.updated | date: "%b %-d, %Y" }}
+          {% endif %}
+        </span>
+      </div>
+    </div>
+  </header>
+
+  {% if page.cover %}
+    <figure class="article-cover">
+      <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title }}">
+      {% if page.cover_caption %}
+        <figcaption>{{ page.cover_caption }}</figcaption>
+      {% endif %}
+    </figure>
+  {% endif %}
+
+  {% if page.toc or site.appearance.show_toc_by_default %}
+    <details class="toc-box" id="article-toc-box" open hidden>
+      <summary>In this article</summary>
+      <ul class="toc-list" id="article-toc-list"></ul>
+    </details>
+  {% endif %}
+
+  <div class="prose{% if page.dropcap %} has-dropcap{% endif %}" id="article-prose" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+  <footer class="article-footer">
+    {% if page.tags and page.tags.size > 0 %}
+      <div class="tag-list" aria-label="Post tags">
+        {% for tag in page.tags %}
+          <a class="tag-chip" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="author-card">
+      <div class="avatar-monogram" aria-hidden="true">P.</div>
+      <div class="author-card-body">
+        <h3>Written by {{ site.author.name }}</h3>
+        <p>{{ site.author.bio }}</p>
+        <div class="author-card-links">
+          {% if site.author.website and site.author.website != "" %}
+            <a href="{{ site.author.website }}" target="_blank" rel="noopener noreferrer">panav.xyz</a>
+          {% endif %}
+          {% if site.author.github and site.author.github != "" %}
+            <a href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          {% endif %}
+          {% if site.author.medium and site.author.medium != "" %}
+            <a href="{{ site.author.medium }}" target="_blank" rel="noopener noreferrer">Medium</a>
+          {% endif %}
+          <a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a>
+        </div>
+      </div>
+    </div>
+
+    {% if page.previous or page.next %}
+      <nav class="post-nav" aria-label="Post navigation">
+        {% if page.previous %}
+          <a class="post-nav-card" href="{{ page.previous.url | relative_url }}">
+            <span class="post-nav-label">&larr; Previous</span>
+            <span class="post-nav-title">{{ page.previous.title }}</span>
+          </a>
+        {% else %}
+          <div></div>
+        {% endif %}
+
+        {% if page.next %}
+          <a class="post-nav-card is-next" href="{{ page.next.url | relative_url }}">
+            <span class="post-nav-label">Next &rarr;</span>
+            <span class="post-nav-title">{{ page.next.title }}</span>
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </footer>
+
+  {% include comments.html %}
+</article>

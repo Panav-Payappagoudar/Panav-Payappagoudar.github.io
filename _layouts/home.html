@@ -1,0 +1,77 @@
+---
+layout: default
+---
+
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span class="hero-dot" aria-hidden="true"></span>
+    <span>{{ site.author.name }} &middot; Personal Blog</span>
+  </div>
+  <h1 class="hero-title">{{ site.title }}</h1>
+  <p class="hero-lead">{{ site.tagline }} Essays, engineering notes, and explorations in AI, robotics, and software craft.</p>
+  <div class="hero-links">
+    {% if site.author.website and site.author.website != "" %}
+      <a class="hero-link" href="{{ site.author.website }}" target="_blank" rel="noopener noreferrer">panav.xyz &nearr;</a>
+    {% endif %}
+    {% if site.author.github and site.author.github != "" %}
+      <a class="hero-link" href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+    {% endif %}
+    {% if site.author.medium and site.author.medium != "" %}
+      <a class="hero-link" href="{{ site.author.medium }}" target="_blank" rel="noopener noreferrer">Medium &nearr;</a>
+    {% endif %}
+    <a class="hero-link" href="{{ '/about/' | relative_url }}">About</a>
+    <a class="hero-link" href="{{ '/feed.xml' | relative_url }}">RSS Feed</a>
+  </div>
+</section>
+
+<div class="home-layout">
+  <div>
+    <div class="feed-header">
+      <h2 class="section-heading">Latest Writing ({{ site.posts | size }})</h2>
+
+      {% if site.tags.size > 0 %}
+        <div class="filter-strip" id="home-tag-filters" role="group" aria-label="Filter posts by topic">
+          <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+          {% assign sorted_tags = site.tags | sort %}
+          {% for tag in sorted_tags limit: 6 %}
+            <button type="button" class="filter-pill" data-filter="{{ tag[0] | slugify }}">{{ tag[0] }}</button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="post-list" id="home-post-list">
+      {% if site.posts.size == 0 %}
+        <p style="color: var(--text-muted);">No posts published yet. Add a Markdown file inside <code>_posts/</code> to publish your first article.</p>
+      {% else %}
+        {% for post in site.posts %}
+          {% include post-card.html post=post %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+
+  <aside class="home-sidebar" aria-label="Blog sidebar">
+    <div class="sidebar-card">
+      <h2 class="sidebar-title">About the Author</h2>
+      <p class="sidebar-text">{{ site.author.bio }}</p>
+      <div class="sidebar-links">
+        <a href="{{ '/about/' | relative_url }}"><span>Read full bio</span><span>&rarr;</span></a>
+        <a href="{{ '/archive/' | relative_url }}"><span>Browse archive</span><span>{{ site.posts | size }}</span></a>
+        <a href="{{ '/tags/' | relative_url }}"><span>Explore topics</span><span>{{ site.tags | size }}</span></a>
+      </div>
+    </div>
+
+    {% if site.tags.size > 0 %}
+      <div class="sidebar-card">
+        <h2 class="sidebar-title">Topics</h2>
+        <div class="tag-list">
+          {% assign sorted_tags = site.tags | sort %}
+          {% for tag in sorted_tags %}
+            <a class="tag-chip" href="{{ '/tags/' | relative_url }}#{{ tag[0] | slugify }}">#{{ tag[0] }} ({{ tag[1].size }})</a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </aside>
+</div>

@@ -1,0 +1,39 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% if page.title and page.title != "" %}{{ page.title | escape }} — {{ site.title | escape }}{% else %}{{ site.title | escape }} — Writing{% endif %}</title>
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
+
+{% feed_meta %}
+{% seo title=false %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+
+<script>
+  (function () {
+    var defaultTheme = {{ site.appearance.default_theme | default: "light" | jsonify }};
+    var defaultFont = {{ site.appearance.default_font | default: "editorial" | jsonify }};
+    var validThemes = ["light", "dark", "sepia", "contrast"];
+    var validFonts = ["editorial", "modern", "mono"];
+    try {
+      var savedTheme = localStorage.getItem("panav-theme");
+      var savedFont = localStorage.getItem("panav-font");
+      var resolvedTheme = savedTheme || defaultTheme;
+      if (resolvedTheme === "system") {
+        resolvedTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      if (validThemes.indexOf(resolvedTheme) === -1) resolvedTheme = "light";
+      var resolvedFont = validFonts.indexOf(savedFont) !== -1 ? savedFont : (validFonts.indexOf(defaultFont) !== -1 ? defaultFont : "editorial");
+      document.documentElement.setAttribute("data-theme", resolvedTheme);
+      document.documentElement.setAttribute("data-font", resolvedFont);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", defaultTheme === "system" ? "light" : defaultTheme);
+      document.documentElement.setAttribute("data-font", defaultFont);
+    }
+  })();
+</script>
+
+<link rel="stylesheet" href="{{ '/assets/css/themes.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/syntax.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">

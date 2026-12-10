@@ -1,0 +1,24 @@
+{% if page.comments != false %}
+<section class="comments-section" aria-label="Comments">
+  <h2 class="comments-heading">Discussion</h2>
+  {% if site.giscus.enabled and site.giscus.repo_id != "" and site.giscus.category_id != "" %}
+    <div id="giscus-container"
+         data-repo="{{ site.giscus.repo }}"
+         data-repo-id="{{ site.giscus.repo_id }}"
+         data-category="{{ site.giscus.category }}"
+         data-category-id="{{ site.giscus.category_id }}"
+         data-mapping="{{ site.giscus.mapping | default: 'pathname' }}"
+         data-reactions="{{ site.giscus.reactions_enabled | default: '1' }}"
+         data-input-position="{{ site.giscus.input_position | default: 'top' }}"
+         data-lang="{{ site.giscus.lang | default: 'en' }}">
+    </div>
+  {% else %}
+    <div class="comments-placeholder">
+      <strong>GitHub Discussions comments (Giscus) are wired and ready.</strong>
+      Enable Discussions on <code>{{ site.giscus.repo }}</code>, get your IDs from
+      <a href="https://giscus.app" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">giscus.app</a>,
+      and set <code>giscus.enabled: true</code> in <code>_config.yml</code>. Comments automatically sync with the Light, Dark, Sepia, and High-Contrast themes.
+    </div>
+  {% endif %}
+</section>
+{% endif %}

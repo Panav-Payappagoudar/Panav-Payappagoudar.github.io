@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://panav-payappagoudar.github.io/sitemap.xml

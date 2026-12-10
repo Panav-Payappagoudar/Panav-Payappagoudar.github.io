@@ -1,0 +1,170 @@
+/* ==========================================================================
+   Rouge Syntax Highlighting — Theme-Aware Tokens
+   Supports Light, Dark, Sepia, and High-Contrast themes cleanly.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --syn-comment: #6e7781;
+  --syn-keyword: #cf222e;
+  --syn-string: #0a3069;
+  --syn-number: #0550ae;
+  --syn-func: #8250df;
+  --syn-type: #953800;
+  --syn-attr: #116329;
+  --syn-operator: #24292f;
+  --syn-deleted-bg: #ffebe9;
+  --syn-deleted: #82071e;
+  --syn-inserted-bg: #dafbe1;
+  --syn-inserted: #116329;
+}
+
+[data-theme="dark"] {
+  --syn-comment: #7d8590;
+  --syn-keyword: #ff7b72;
+  --syn-string: #a5d6ff;
+  --syn-number: #79c0ff;
+  --syn-func: #d2a8ff;
+  --syn-type: #ffa657;
+  --syn-attr: #7ee787;
+  --syn-operator: #c9d1d9;
+  --syn-deleted-bg: rgba(248, 81, 73, 0.16);
+  --syn-deleted: #ffa198;
+  --syn-inserted-bg: rgba(46, 160, 67, 0.16);
+  --syn-inserted: #7ee787;
+}
+
+[data-theme="sepia"] {
+  --syn-comment: #857461;
+  --syn-keyword: #a13825;
+  --syn-string: #2c5e3b;
+  --syn-number: #6f42c1;
+  --syn-func: #8c4a12;
+  --syn-type: #99461a;
+  --syn-attr: #1d5d63;
+  --syn-operator: #3a2d21;
+  --syn-deleted-bg: rgba(161, 56, 37, 0.13);
+  --syn-deleted: #7a2315;
+  --syn-inserted-bg: rgba(44, 94, 59, 0.13);
+  --syn-inserted: #1f4b2c;
+}
+
+[data-theme="contrast"] {
+  --syn-comment: #a1a1aa;
+  --syn-keyword: #fde047;
+  --syn-string: #86efac;
+  --syn-number: #93c5fd;
+  --syn-func: #f0abfc;
+  --syn-type: #fdba74;
+  --syn-attr: #67e8f9;
+  --syn-operator: #ffffff;
+  --syn-deleted-bg: #450a0a;
+  --syn-deleted: #fecaca;
+  --syn-inserted-bg: #052e16;
+  --syn-inserted: #bbf7d0;
+}
+
+.highlight pre {
+  color: var(--text);
+}
+
+.highlight .c,
+.highlight .ch,
+.highlight .cd,
+.highlight .cm,
+.highlight .cpf,
+.highlight .c1,
+.highlight .cs {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+
+.highlight .k,
+.highlight .kc,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .kv,
+.highlight .ow {
+  color: var(--syn-keyword);
+  font-weight: 500;
+}
+
+.highlight .s,
+.highlight .sa,
+.highlight .sb,
+.highlight .sc,
+.highlight .dl,
+.highlight .sd,
+.highlight .s2,
+.highlight .se,
+.highlight .sh,
+.highlight .si,
+.highlight .sx,
+.highlight .sr,
+.highlight .s1,
+.highlight .ss {
+  color: var(--syn-string);
+}
+
+.highlight .m,
+.highlight .mb,
+.highlight .mf,
+.highlight .mh,
+.highlight .mi,
+.highlight .il,
+.highlight .mo,
+.highlight .mx,
+.highlight .l,
+.highlight .ld {
+  color: var(--syn-number);
+}
+
+.highlight .nf,
+.highlight .fm,
+.highlight .py {
+  color: var(--syn-func);
+}
+
+.highlight .nc,
+.highlight .nn,
+.highlight .kt,
+.highlight .no,
+.highlight .bp {
+  color: var(--syn-type);
+}
+
+.highlight .na,
+.highlight .nb,
+.highlight .nt,
+.highlight .nv,
+.highlight .vc,
+.highlight .vg,
+.highlight .vi,
+.highlight .vm {
+  color: var(--syn-attr);
+}
+
+.highlight .o,
+.highlight .p {
+  color: var(--syn-operator);
+}
+
+.highlight .gd {
+  color: var(--syn-deleted);
+  background-color: var(--syn-deleted-bg);
+}
+
+.highlight .gi {
+  color: var(--syn-inserted);
+  background-color: var(--syn-inserted-bg);
+}
+
+.highlight .ge {
+  font-style: italic;
+}
+
+.highlight .gs {
+  font-weight: 700;
+}

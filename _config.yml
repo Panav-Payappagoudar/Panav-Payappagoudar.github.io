@@ -1,0 +1,101 @@
+# ==============================================================================
+# Panav — Writing | Jekyll & GitHub Pages Configuration
+# ==============================================================================
+
+title: "Panav."
+tagline: "Thoughts, ideas and observations."
+description: "Writing by Panav Payappagoudar — essays and engineering notes on AI, systems, robotics, and craft."
+url: "https://panav-payappagoudar.github.io"
+baseurl: ""
+lang: en
+
+# Author & Social Identity
+author:
+  name: "Panav Payappagoudar"
+  short_name: "Panav"
+  handle: "@Panav-Payappagoudar"
+  bio: "Undergraduate researcher & builder exploring deep learning, computer vision, robotics, and thoughtful software systems."
+  website: "https://panav.xyz"
+  github: "https://github.com/Panav-Payappagoudar"
+  medium: "https://medium.com/@panavpayappagoudar"
+  email: "" # Optional: add your public email here
+
+# Aesthetic & Theme Controls
+# Options for default_theme: light | dark | sepia | contrast | system
+# Options for default_font: editorial (Serif body) | modern (Clean sans) | mono (Monospace)
+appearance:
+  default_theme: "light"
+  default_font: "editorial"
+  show_reading_progress: true
+  show_toc_by_default: false
+
+# Navigation links
+nav:
+  - title: "Writing"
+    url: "/"
+  - title: "Archive"
+    url: "/archive/"
+  - title: "Tags"
+    url: "/tags/"
+  - title: "About"
+    url: "/about/"
+
+# GitHub Discussions Comments (Giscus)
+# 1. Enable Discussions on your repo settings
+# 2. Install the Giscus GitHub App: https://github.com/apps/giscus
+# 3. Generate your IDs at https://giscus.app and paste them below, then set enabled: true
+giscus:
+  enabled: false
+  repo: "Panav-Payappagoudar/Panav-Payappagoudar.github.io"
+  repo_id: ""
+  category: "General"
+  category_id: ""
+  mapping: "pathname"
+  reactions_enabled: "1"
+  input_position: "top"
+  lang: "en"
+
+# Build & Markdown Engine (GitHub Pages native)
+permalink: /posts/:title/
+timezone: Asia/Kolkata
+markdown: kramdown
+highlighter: rouge
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: "highlight"
+    block:
+      line_numbers: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Front matter defaults so new posts stay minimal
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Panav Payappagoudar"
+      comments: true
+      toc: false
+
+# Feed settings
+feed:
+  path: feed.xml
+  posts_limit: 20
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor/
+  - .sass-cache/
+  - .jekyll-cache/
+  - .jekyll-metadata
