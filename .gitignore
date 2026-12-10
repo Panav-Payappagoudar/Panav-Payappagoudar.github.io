@@ -4,5 +4,6 @@ _site/
 .jekyll-metadata
 vendor/
 Gemfile.lock
+medium-export/
 .DS_Store
 Thumbs.db

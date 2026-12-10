@@ -68,6 +68,8 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - medium-export/
+  - scripts/
   - vendor/
   - .sass-cache/
   - .jekyll-cache/
