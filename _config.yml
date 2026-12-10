@@ -52,7 +52,6 @@ kramdown:
       line_numbers: false
 
 plugins:
-  - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
 
@@ -64,10 +63,6 @@ defaults:
       layout: "post"
       author: "Panav Payappagoudar"
       comments: true
-
-feed:
-  path: feed.xml
-  posts_limit: 20
 
 exclude:
   - Gemfile

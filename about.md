@@ -16,4 +16,4 @@ This site is where I write notes on what I am building, breaking, and learning.
 
 ### Links
 
-[panav.xyz](https://panav.xyz) &middot; [GitHub](https://github.com/Panav-Payappagoudar) &middot; [Medium](https://medium.com/@panav-payappagoudar) &middot; [Hugging Face](https://huggingface.co/Panav-Payappagoudar) &middot; [RSS](/feed.xml)
+[panav.xyz](https://panav.xyz) &middot; [GitHub](https://github.com/Panav-Payappagoudar) &middot; [Medium](https://medium.com/@panav-payappagoudar) &middot; [Hugging Face](https://huggingface.co/Panav-Payappagoudar)
