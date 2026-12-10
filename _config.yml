@@ -1,49 +1,44 @@
 # ==============================================================================
-# Panav — Writing | Jekyll & GitHub Pages Configuration
+# Panav — Medium-Inspired Jekyll Blog Configuration
 # ==============================================================================
 
-title: "Panav."
+title: "Panav"
 tagline: "Thoughts, ideas and observations."
-description: "Writing by Panav Payappagoudar — essays and engineering notes on AI, systems, robotics, and craft."
+description: "Writing by Panav Payappagoudar — Amazon ML Scholar ’26, Undergraduate Researcher @ VIT-AP."
 url: "https://panav-payappagoudar.github.io"
 baseurl: ""
 lang: en
 
-# Author & Social Identity
+# Author & Profile (displayed in Medium-style sidebar and article byline)
 author:
   name: "Panav Payappagoudar"
   short_name: "Panav"
-  handle: "@Panav-Payappagoudar"
-  bio: "Undergraduate researcher & builder exploring deep learning, computer vision, robotics, and thoughtful software systems."
+  handle: "@panav-payappagoudar"
+  bio: "Amazon ML Scholar ’26 | Undergraduate Researcher @ VIT-AP | GSSoC ’25/’26 | IIT-B & Microsoft Hackathon Finalist (Top 2%)"
+  avatar: "" # Optional path e.g. "/assets/images/avatar.jpg" (falls back to P. monogram)
   website: "https://panav.xyz"
   github: "https://github.com/Panav-Payappagoudar"
-  medium: "https://medium.com/@panavpayappagoudar"
-  email: "" # Optional: add your public email here
+  medium: "https://medium.com/@panav-payappagoudar"
+  email: ""
 
-# Aesthetic & Theme Controls
-# Options for default_theme: light | dark | sepia | contrast | system
-# Options for default_font: editorial (Serif body) | modern (Clean sans) | mono (Monospace)
+# Appearance defaults (light matches Medium's default canvas; reader can cycle light / dark / sepia)
 appearance:
   default_theme: "light"
-  default_font: "editorial"
-  show_reading_progress: true
-  show_toc_by_default: false
+  show_reading_progress: false
 
-# Navigation links
+# Primary profile tabs & top navigation
 nav:
-  - title: "Writing"
+  - title: "Home"
     url: "/"
   - title: "Archive"
     url: "/archive/"
-  - title: "Tags"
+  - title: "Topics"
     url: "/tags/"
   - title: "About"
     url: "/about/"
 
 # GitHub Discussions Comments (Giscus)
-# 1. Enable Discussions on your repo settings
-# 2. Install the Giscus GitHub App: https://github.com/apps/giscus
-# 3. Generate your IDs at https://giscus.app and paste them below, then set enabled: true
+# Setup instructions are in README.md
 giscus:
   enabled: false
   repo: "Panav-Payappagoudar/Panav-Payappagoudar.github.io"
@@ -75,7 +70,6 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 
-# Front matter defaults so new posts stay minimal
 defaults:
   - scope:
       path: ""
@@ -84,9 +78,7 @@ defaults:
       layout: "post"
       author: "Panav Payappagoudar"
       comments: true
-      toc: false
 
-# Feed settings
 feed:
   path: feed.xml
   posts_limit: 20

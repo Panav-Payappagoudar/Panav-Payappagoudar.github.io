@@ -2,47 +2,49 @@
 layout: default
 ---
 
-<section class="hero">
-  <div class="hero-eyebrow">
-    <span class="hero-dot" aria-hidden="true"></span>
-    <span>{{ site.author.name }} &middot; Personal Blog</span>
-  </div>
-  <h1 class="hero-title">{{ site.title }}</h1>
-  <p class="hero-lead">{{ site.tagline }} Essays, engineering notes, and explorations in AI, robotics, and software craft.</p>
-  <div class="hero-links">
-    {% if site.author.website and site.author.website != "" %}
-      <a class="hero-link" href="{{ site.author.website }}" target="_blank" rel="noopener noreferrer">panav.xyz &nearr;</a>
-    {% endif %}
-    {% if site.author.github and site.author.github != "" %}
-      <a class="hero-link" href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-    {% endif %}
-    {% if site.author.medium and site.author.medium != "" %}
-      <a class="hero-link" href="{{ site.author.medium }}" target="_blank" rel="noopener noreferrer">Medium &nearr;</a>
-    {% endif %}
-    <a class="hero-link" href="{{ '/about/' | relative_url }}">About</a>
-    <a class="hero-link" href="{{ '/feed.xml' | relative_url }}">RSS Feed</a>
-  </div>
-</section>
-
-<div class="home-layout">
-  <div>
-    <div class="feed-header">
-      <h2 class="section-heading">Latest Writing ({{ site.posts | size }})</h2>
-
-      {% if site.tags.size > 0 %}
-        <div class="filter-strip" id="home-tag-filters" role="group" aria-label="Filter posts by topic">
-          <button type="button" class="filter-pill is-active" data-filter="all">All</button>
-          {% assign sorted_tags = site.tags | sort %}
-          {% for tag in sorted_tags limit: 6 %}
-            <button type="button" class="filter-pill" data-filter="{{ tag[0] | slugify }}">{{ tag[0] }}</button>
-          {% endfor %}
-        </div>
-      {% endif %}
+<div class="profile-shell">
+  <div class="profile-main">
+    <div class="profile-heading-row">
+      <h1 class="profile-name-h1">{{ site.author.name }}</h1>
     </div>
 
-    <div class="post-list" id="home-post-list">
+    <div class="profile-mobile-bio">
+      <p>{{ site.author.bio }}</p>
+      <div class="sidebar-cta-row">
+        {% if site.author.medium and site.author.medium != "" %}
+          <a class="btn-medium-green" href="{{ site.author.medium }}" target="_blank" rel="noopener noreferrer">Follow on Medium</a>
+        {% endif %}
+        {% if site.author.website and site.author.website != "" %}
+          <a class="btn-medium-circle" href="{{ site.author.website }}" target="_blank" rel="noopener noreferrer" aria-label="panav.xyz" title="panav.xyz">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <nav class="profile-tabs" aria-label="Profile sections">
+      {% for item in site.nav %}
+        {% assign is_active = false %}
+        {% if item.url == "/" and page.url == "/" %}
+          {% assign is_active = true %}
+        {% elsif item.url != "/" and page.url contains item.url %}
+          {% assign is_active = true %}
+        {% endif %}
+        <a class="profile-tab{% if is_active %} is-active{% endif %}" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="active-filter-bar" id="active-filter-bar">
+      <span>Topic: <strong id="active-filter-name"></strong></span>
+      <button type="button" class="clear-filter-btn" id="clear-filter-btn">Show all</button>
+    </div>
+
+    <div id="home-post-list">
       {% if site.posts.size == 0 %}
-        <p style="color: var(--text-muted);">No posts published yet. Add a Markdown file inside <code>_posts/</code> to publish your first article.</p>
+        <p style="padding: 32px 0; color: var(--text-muted);">No stories published yet.</p>
       {% else %}
         {% for post in site.posts %}
           {% include post-card.html post=post %}
@@ -51,27 +53,69 @@ layout: default
     </div>
   </div>
 
-  <aside class="home-sidebar" aria-label="Blog sidebar">
-    <div class="sidebar-card">
-      <h2 class="sidebar-title">About the Author</h2>
-      <p class="sidebar-text">{{ site.author.bio }}</p>
-      <div class="sidebar-links">
-        <a href="{{ '/about/' | relative_url }}"><span>Read full bio</span><span>&rarr;</span></a>
-        <a href="{{ '/archive/' | relative_url }}"><span>Browse archive</span><span>{{ site.posts | size }}</span></a>
-        <a href="{{ '/tags/' | relative_url }}"><span>Explore topics</span><span>{{ site.tags | size }}</span></a>
+  <aside class="profile-sidebar" aria-label="Author profile">
+    <div class="sidebar-sticky">
+      <div class="sidebar-avatar" aria-hidden="true">
+        {% if site.author.avatar and site.author.avatar != "" %}
+          <img src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}">
+        {% else %}
+          P
+        {% endif %}
+      </div>
+
+      <h2 class="sidebar-name">{{ site.author.name }}</h2>
+      {% if site.author.handle and site.author.handle != "" %}
+        <p class="sidebar-handle">{{ site.author.handle }}</p>
+      {% endif %}
+      <p class="sidebar-bio">{{ site.author.bio }}</p>
+
+      <div class="sidebar-cta-row">
+        {% if site.author.medium and site.author.medium != "" %}
+          <a class="btn-medium-green" href="{{ site.author.medium }}" target="_blank" rel="noopener noreferrer">Follow on Medium</a>
+        {% elsif site.author.website and site.author.website != "" %}
+          <a class="btn-medium-green" href="{{ site.author.website }}" target="_blank" rel="noopener noreferrer">Visit panav.xyz</a>
+        {% endif %}
+
+        {% if site.author.website and site.author.website != "" %}
+          <a class="btn-medium-circle" href="{{ site.author.website }}" target="_blank" rel="noopener noreferrer" aria-label="Website panav.xyz" title="panav.xyz">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </a>
+        {% endif %}
+
+        {% if site.author.github and site.author.github != "" %}
+          <a class="btn-medium-circle" href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+          </a>
+        {% endif %}
+      </div>
+
+      {% if site.tags.size > 0 %}
+        <div class="sidebar-section">
+          <h3 class="sidebar-heading">Topics</h3>
+          <div class="sidebar-topics" id="home-tag-filters">
+            {% assign sorted_tags = site.tags | sort %}
+            {% for tag in sorted_tags %}
+              <button type="button" class="sidebar-topic-pill" data-filter="{{ tag[0] | slugify }}" data-label="{{ tag[0] }}">{{ tag[0] }}</button>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="sidebar-footer-links">
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/archive/' | relative_url }}">Archive</a>
+        <a href="{{ '/tags/' | relative_url }}">Topics</a>
+        <a href="{{ '/search/' | relative_url }}">Search</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        {% if site.author.website and site.author.website != "" %}
+          <a href="{{ site.author.website }}" target="_blank" rel="noopener noreferrer">panav.xyz</a>
+        {% endif %}
       </div>
     </div>
-
-    {% if site.tags.size > 0 %}
-      <div class="sidebar-card">
-        <h2 class="sidebar-title">Topics</h2>
-        <div class="tag-list">
-          {% assign sorted_tags = site.tags | sort %}
-          {% for tag in sorted_tags %}
-            <a class="tag-chip" href="{{ '/tags/' | relative_url }}#{{ tag[0] | slugify }}">#{{ tag[0] }} ({{ tag[1].size }})</a>
-          {% endfor %}
-        </div>
-      </div>
-    {% endif %}
   </aside>
 </div>

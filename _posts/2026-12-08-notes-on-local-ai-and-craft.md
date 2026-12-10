@@ -2,6 +2,7 @@
 title: "Notes on Building Fast Prototypes That Actually Hold Up"
 subtitle: "Reflections from shipping local AI tools, robotics loops, and keeping systems simple."
 date: 2026-12-08 18:00:00 +0530
+published: false
 categories: [Engineering]
 tags: [ai, robotics, systems]
 toc: true

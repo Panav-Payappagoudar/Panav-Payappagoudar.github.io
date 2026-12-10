@@ -2,9 +2,9 @@
 layout: default
 ---
 
-<section>
+<div class="page-wrap">
   {% if page.title and page.title != "" %}
-    <header class="page-header">
+    <header>
       <h1 class="page-title">{{ page.title }}</h1>
       {% if page.subtitle %}
         <p class="page-subtitle">{{ page.subtitle }}</p>
@@ -15,4 +15,4 @@ layout: default
   <div class="{% if page.prose != false %}prose{% endif %}">
     {{ content }}
   </div>
-</section>
+</div>

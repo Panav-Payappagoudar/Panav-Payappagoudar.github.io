@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Archive
-subtitle: "Every post in chronological order."
+subtitle: "All stories in chronological order."
 permalink: /archive/
 prose: false
 ---
@@ -9,16 +9,18 @@ prose: false
 {% assign postsByYear = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
 
 {% if site.posts.size == 0 %}
-  <p class="measure">No posts published yet.</p>
+  <p style="color: var(--text-muted);">No stories published yet.</p>
 {% else %}
   {% for year in postsByYear %}
-    <section class="archive-group">
+    <section>
       <h2 class="archive-year">{{ year.name }}</h2>
       <ul class="archive-list">
         {% for post in year.items %}
           <li class="archive-item">
-            <time class="archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d" }}</time>
-            <a class="archive-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            <div class="archive-item-left">
+              <time class="archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d" }}</time>
+              <a class="archive-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            </div>
             <span class="archive-read">{% include reading-time.html content=post.content %}</span>
           </li>
         {% endfor %}

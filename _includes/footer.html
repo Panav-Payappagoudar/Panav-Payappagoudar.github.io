@@ -1,21 +1,19 @@
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div>
-      <span>&copy; {{ "now" | date: "%Y" }} {{ site.author.name }}.</span>
-      <span>Built with full control on GitHub Pages.</span>
-    </div>
-    <div class="footer-links">
-      {% if site.author.website and site.author.website != "" %}
-        <a href="{{ site.author.website }}" target="_blank" rel="noopener noreferrer">panav.xyz</a>
-      {% endif %}
-      {% if site.author.github and site.author.github != "" %}
-        <a href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
-      {% endif %}
-      {% if site.author.medium and site.author.medium != "" %}
-        <a href="{{ site.author.medium }}" target="_blank" rel="noopener noreferrer">Medium</a>
-      {% endif %}
-      <a href="{{ '/search/' | relative_url }}">Search</a>
-      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-    </div>
-  </div>
+<footer class="page-footer{% if page.layout == 'home' %} is-home-footer{% endif %}">
+  <div>{{ site.author.name }}</div>
+  <nav class="page-footer-links" aria-label="Footer navigation">
+    <a href="{{ '/' | relative_url }}">Home</a>
+    <a href="{{ '/archive/' | relative_url }}">Archive</a>
+    <a href="{{ '/tags/' | relative_url }}">Topics</a>
+    <a href="{{ '/about/' | relative_url }}">About</a>
+    {% if site.author.medium and site.author.medium != "" %}
+      <a href="{{ site.author.medium }}" target="_blank" rel="noopener noreferrer">Medium</a>
+    {% endif %}
+    {% if site.author.website and site.author.website != "" %}
+      <a href="{{ site.author.website }}" target="_blank" rel="noopener noreferrer">panav.xyz</a>
+    {% endif %}
+    {% if site.author.github and site.author.github != "" %}
+      <a href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    {% endif %}
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </nav>
 </footer>

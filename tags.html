@@ -1,47 +1,30 @@
 ---
 layout: page
-title: Tags & Topics
-subtitle: "Browse essays by subject."
+title: Topics
+subtitle: "Browse stories by subject."
 permalink: /tags/
 prose: false
 ---
 
 {% assign sorted_tags = site.tags | sort %}
-{% assign sorted_categories = site.categories | sort %}
-
-{% if sorted_categories.size > 0 %}
-  <div class="measure" style="margin-bottom: 14px;">
-    <h2 class="section-heading">Categories</h2>
-  </div>
-  <div class="tags-cloud">
-    {% for category in sorted_categories %}
-      <a class="tag-pill-count" href="#cat-{{ category[0] | slugify }}">
-        {{ category[0] }} <span>{{ category[1].size }}</span>
-      </a>
-    {% endfor %}
-  </div>
-{% endif %}
 
 {% if sorted_tags.size > 0 %}
-  <div class="measure" style="margin-bottom: 14px;">
-    <h2 class="section-heading">Tags</h2>
-  </div>
-  <div class="tags-cloud">
+  <div class="topics-wrap">
     {% for tag in sorted_tags %}
-      <a class="tag-pill-count" href="#{{ tag[0] | slugify }}">
-        #{{ tag[0] }} <span>{{ tag[1].size }}</span>
-      </a>
+      <a class="article-tag-pill" href="#{{ tag[0] | slugify }}">{{ tag[0] }} ({{ tag[1].size }})</a>
     {% endfor %}
   </div>
 
   {% for tag in sorted_tags %}
-    <section class="archive-group" id="{{ tag[0] | slugify }}">
-      <h2 class="archive-year">#{{ tag[0] }}</h2>
+    <section id="{{ tag[0] | slugify }}">
+      <h2 class="archive-year">{{ tag[0] }}</h2>
       <ul class="archive-list">
         {% for post in tag[1] %}
           <li class="archive-item">
-            <time class="archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
-            <a class="archive-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            <div class="archive-item-left">
+              <time class="archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
+              <a class="archive-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            </div>
             <span class="archive-read">{% include reading-time.html content=post.content %}</span>
           </li>
         {% endfor %}
@@ -49,22 +32,5 @@ prose: false
     </section>
   {% endfor %}
 {% else %}
-  <p class="measure">No tags created yet.</p>
-{% endif %}
-
-{% if sorted_categories.size > 0 %}
-  {% for category in sorted_categories %}
-    <section class="archive-group" id="cat-{{ category[0] | slugify }}">
-      <h2 class="archive-year">Category: {{ category[0] }}</h2>
-      <ul class="archive-list">
-        {% for post in category[1] %}
-          <li class="archive-item">
-            <time class="archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
-            <a class="archive-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            <span class="archive-read">{% include reading-time.html content=post.content %}</span>
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
-  {% endfor %}
+  <p style="color: var(--text-muted);">No topics yet.</p>
 {% endif %}

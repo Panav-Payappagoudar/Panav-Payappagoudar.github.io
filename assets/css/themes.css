@@ -1,176 +1,84 @@
 /* ==========================================================================
-   Panav — Writing | Visual Theme & Typography Design System
-   --------------------------------------------------------------------------
-   Full creative control: edit any CSS custom property below to change
-   palettes, accents, typography, spacing, or reading measure site-wide.
+   Medium-Inspired Color Tokens & Typography
    ========================================================================== */
 
-:root {
-  /* Core Font Stacks */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  /* Active Display & Prose Stacks (overridden by [data-font]) */
-  --font-display: var(--font-serif);
-  --font-body: var(--font-serif);
-  --font-ui: var(--font-sans);
-
-  /* Layout & Reading Measure */
-  --container-max: 1060px;
-  --measure-max: 680px; /* Classic Medium reading column */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-pill: 999px;
-
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-fast: 160ms var(--ease-out);
-  --transition-theme: 220ms ease;
-
-  /* Default Light Palette (Editorial Paper) */
+:root,
+[data-theme="light"] {
   color-scheme: light;
-  --bg: #ffffff;
-  --bg-elevated: #fafafa;
-  --bg-subtle: #f3f3f4;
-  --bg-glass: rgba(255, 255, 255, 0.86);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-wordmark: Georgia, "Source Serif 4", Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --text-strong: #141414;
+  --bg: #ffffff;
+  --bg-subtle: #f2f2f2;
+  --bg-input: #f9f9f9;
+  --bg-hover: #eaeaea;
+
+  --text-strong: #242424;
   --text: #242424;
   --text-muted: #6b6b6b;
-  --text-faint: #8f8f8f;
+  --text-faint: #757575;
 
-  --border: #e6e6e6;
-  --border-strong: #d0d0d0;
+  --border: #f2f2f2;
+  --border-strong: #e6e6e6;
 
   --accent: #1a8917;
   --accent-hover: #156d12;
-  --accent-soft: rgba(26, 137, 23, 0.1);
   --on-accent: #ffffff;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.14);
-
-  --code-bg: #f6f6f7;
-  --code-border: #e4e4e7;
-  --mark-bg: rgba(250, 204, 21, 0.32);
+  --code-bg: #f9f9f9;
+  --code-border: #ebebeb;
+  --mark-bg: #fff3b0;
+  --shadow-dropdown: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
-/* --------------------------------------------------------------------------
-   Theme 2: Dark (Obsidian)
-   -------------------------------------------------------------------------- */
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0d0f12;
-  --bg-elevated: #14171d;
-  --bg-subtle: #1c2029;
-  --bg-glass: rgba(13, 15, 18, 0.86);
+  --bg: #121212;
+  --bg-subtle: #242424;
+  --bg-input: #1e1e1e;
+  --bg-hover: #2c2c2c;
 
-  --text-strong: #f5f7fa;
-  --text: #d6dbe3;
-  --text-muted: #949dad;
-  --text-faint: #677183;
+  --text-strong: #f2f2f2;
+  --text: #e0e0e0;
+  --text-muted: #a0a0a0;
+  --text-faint: #787878;
 
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --border: #242424;
+  --border-strong: #333333;
 
-  --accent: #34d399;
-  --accent-hover: #4ade80;
-  --accent-soft: rgba(52, 211, 153, 0.12);
-  --on-accent: #062118;
+  --accent: #34a853;
+  --accent-hover: #42b862;
+  --on-accent: #ffffff;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.65);
-
-  --code-bg: #131720;
-  --code-border: rgba(255, 255, 255, 0.08);
-  --mark-bg: rgba(52, 211, 153, 0.22);
+  --code-bg: #1a1a1a;
+  --code-border: #2a2a2a;
+  --mark-bg: rgba(250, 204, 21, 0.25);
+  --shadow-dropdown: 0 4px 16px rgba(0, 0, 0, 0.5);
 }
 
-/* --------------------------------------------------------------------------
-   Theme 3: Sepia (Warm Folio)
-   -------------------------------------------------------------------------- */
 [data-theme="sepia"] {
   color-scheme: light;
-  --bg: #f6f0e4;
-  --bg-elevated: #efe6d5;
-  --bg-subtle: #e7dcc7;
-  --bg-glass: rgba(246, 240, 228, 0.88);
+  --bg: #f7f2e7;
+  --bg-subtle: #ece4d3;
+  --bg-input: #efe8d9;
+  --bg-hover: #e4dac6;
 
-  --text-strong: #261c12;
-  --text: #35281c;
-  --text-muted: #705f4d;
-  --text-faint: #92806c;
+  --text-strong: #292018;
+  --text: #2f251c;
+  --text-muted: #6d5f50;
+  --text-faint: #8a7b6a;
 
-  --border: #ddd0ba;
-  --border-strong: #c8b698;
+  --border: #e7decb;
+  --border-strong: #d9ceb7;
 
-  --accent: #9a4618;
-  --accent-hover: #7c3610;
-  --accent-soft: rgba(154, 70, 24, 0.11);
-  --on-accent: #fdf9f2;
+  --accent: #1a8917;
+  --accent-hover: #156d12;
+  --on-accent: #ffffff;
 
-  --shadow-sm: 0 1px 2px rgba(45, 32, 16, 0.05);
-  --shadow-md: 0 12px 28px rgba(45, 32, 16, 0.09);
-  --shadow-lg: 0 24px 56px rgba(45, 32, 16, 0.15);
-
-  --code-bg: #ede4d3;
-  --code-border: #d8cab3;
-  --mark-bg: rgba(180, 115, 42, 0.24);
-}
-
-/* --------------------------------------------------------------------------
-   Theme 4: High Contrast (Stark Ink — Accessibility First)
-   -------------------------------------------------------------------------- */
-[data-theme="contrast"] {
-  color-scheme: dark;
-  --bg: #000000;
-  --bg-elevated: #0a0a0a;
-  --bg-subtle: #18181b;
-  --bg-glass: rgba(0, 0, 0, 0.94);
-
-  --text-strong: #ffffff;
-  --text: #f4f4f5;
-  --text-muted: #d4d4d8;
-  --text-faint: #a1a1aa;
-
-  --border: #52525b;
-  --border-strong: #ffffff;
-
-  --accent: #facc15;
-  --accent-hover: #fde047;
-  --accent-soft: rgba(250, 204, 21, 0.16);
-  --on-accent: #000000;
-
-  --shadow-sm: none;
-  --shadow-md: 0 0 0 1px #ffffff;
-  --shadow-lg: 0 0 0 2px #ffffff;
-
-  --code-bg: #09090b;
-  --code-border: #71717a;
-  --mark-bg: rgba(250, 204, 21, 0.35);
-}
-
-/* --------------------------------------------------------------------------
-   Typography Presets ([data-font])
-   -------------------------------------------------------------------------- */
-[data-font="editorial"] {
-  --font-display: var(--font-serif);
-  --font-body: var(--font-serif);
-  --font-ui: var(--font-sans);
-}
-
-[data-font="modern"] {
-  --font-display: var(--font-sans);
-  --font-body: var(--font-sans);
-  --font-ui: var(--font-sans);
-}
-
-[data-font="mono"] {
-  --font-display: var(--font-mono);
-  --font-body: var(--font-mono);
-  --font-ui: var(--font-mono);
+  --code-bg: #efe8d9;
+  --code-border: #e1d7c2;
+  --mark-bg: rgba(212, 160, 44, 0.28);
+  --shadow-dropdown: 0 2px 12px rgba(45, 32, 16, 0.12);
 }

@@ -6,26 +6,18 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  {% if page.layout == "post" and site.appearance.show_reading_progress %}
-    <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
-  {% endif %}
-
   {% include header.html %}
 
-  <main id="main-content" class="main-content">
-    <div class="container">
-      {{ content }}
-    </div>
+  <main id="main-content">
+    {{ content }}
   </main>
 
   {% include footer.html %}
-  {% include search-modal.html %}
 
   <script>
     window.BLOG_CONFIG = {
       searchUrl: {{ '/search.json' | relative_url | jsonify }},
-      defaultTheme: {{ site.appearance.default_theme | default: 'light' | jsonify }},
-      defaultFont: {{ site.appearance.default_font | default: 'editorial' | jsonify }}
+      defaultTheme: {{ site.appearance.default_theme | default: 'light' | jsonify }}
     };
   </script>
   <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
