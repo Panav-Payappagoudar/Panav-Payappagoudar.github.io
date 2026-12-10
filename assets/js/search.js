@@ -2,7 +2,6 @@
   "use strict";
 
   var cachedPosts = null;
-  var fetchPromise = null;
 
   function escapeHtml(str) {
     return String(str || "")
@@ -15,10 +14,8 @@
 
   function loadIndex() {
     if (cachedPosts) return Promise.resolve(cachedPosts);
-    if (fetchPromise) return fetchPromise;
-
     var url = (window.BLOG_CONFIG && window.BLOG_CONFIG.searchUrl) || "/search.json";
-    fetchPromise = fetch(url)
+    return fetch(url)
       .then(function (res) {
         if (!res.ok) throw new Error("Failed to load search index");
         return res.json();
@@ -31,13 +28,11 @@
         cachedPosts = [];
         return cachedPosts;
       });
-
-    return fetchPromise;
   }
 
   function findMatches(posts, query) {
     var q = (query || "").trim().toLowerCase();
-    if (!q) return [];
+    if (!q) return posts;
     var terms = q.split(/\s+/).filter(Boolean);
 
     return posts
@@ -60,54 +55,15 @@
         }
         return { post: post, score: score };
       })
-      .filter(function (item) {
-        return item.score > 0;
-      })
-      .sort(function (a, b) {
-        return b.score - a.score;
-      })
-      .map(function (item) {
-        return item.post;
-      });
+      .filter(function (item) { return item.score > 0; })
+      .sort(function (a, b) { return b.score - a.score; })
+      .map(function (item) { return item.post; });
   }
 
-  function renderHeaderDropdown(dropdown, posts, query) {
-    var q = (query || "").trim();
-    if (!q) {
-      dropdown.classList.remove("is-open");
-      dropdown.innerHTML = "";
-      return;
-    }
-
-    var matches = findMatches(posts, q).slice(0, 6);
-    if (!matches.length) {
-      dropdown.innerHTML =
-        '<div class="search-dropdown-item"><div class="search-dropdown-meta">No stories found for "' +
-        escapeHtml(q) +
-        '"</div></div>';
-      dropdown.classList.add("is-open");
-      return;
-    }
-
-    dropdown.innerHTML = matches
-      .map(function (post) {
-        return (
-          '<a class="search-dropdown-item" href="' + escapeHtml(post.url) + '">' +
-          '<div class="search-dropdown-title">' + escapeHtml(post.title) + "</div>" +
-          '<div class="search-dropdown-meta">' + escapeHtml(post.date) + " · " + escapeHtml(post.readingTime) + "</div>" +
-          "</a>"
-        );
-      })
-      .join("");
-    dropdown.classList.add("is-open");
-  }
-
-  function renderPageResults(container, posts, query) {
-    var q = (query || "").trim();
-    var list = q ? findMatches(posts, q) : posts;
-
+  function renderResults(container, posts, query) {
+    var list = findMatches(posts, query);
     if (!list.length) {
-      container.innerHTML = '<p style="color: var(--text-muted);">No matching stories found.</p>';
+      container.innerHTML = '<p class="empty-state">No matching posts found.</p>';
       return;
     }
 
@@ -120,61 +76,33 @@
           '<h2 class="story-title">' + escapeHtml(post.title) + "</h2>" +
           '<p class="story-excerpt">' + escapeHtml(post.excerpt) + "</p>" +
           "</a>" +
-          '<div class="story-footer"><div class="story-meta">' +
+          '<div class="story-meta">' +
           topic +
           "<span>" + escapeHtml(post.readingTime) + "</span>" +
           "<span>&middot;</span>" +
           "<span>" + escapeHtml(post.date) + "</span>" +
-          "</div></div></article>"
+          "</div></article>"
         );
       })
       .join("");
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    // Medium top-left inline search pill
-    var headerInput = document.getElementById("header-search-input");
-    var headerDropdown = document.getElementById("header-search-dropdown");
+    var input = document.getElementById("page-search-input");
+    var results = document.getElementById("page-search-results");
+    if (!input || !results) return;
 
-    if (headerInput && headerDropdown) {
-      headerInput.addEventListener("input", function () {
-        loadIndex().then(function (posts) {
-          renderHeaderDropdown(headerDropdown, posts, headerInput.value);
-        });
-      });
+    var params = new URLSearchParams(window.location.search);
+    var initialQ = params.get("q");
+    if (initialQ) input.value = initialQ;
 
-      headerInput.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" && headerInput.value.trim()) {
-          window.location.href = "/search/?q=" + encodeURIComponent(headerInput.value.trim());
-        } else if (e.key === "Escape") {
-          headerDropdown.classList.remove("is-open");
-          headerInput.blur();
-        }
-      });
-
-      document.addEventListener("click", function (e) {
-        if (!headerDropdown.contains(e.target) && e.target !== headerInput) {
-          headerDropdown.classList.remove("is-open");
-        }
+    function update() {
+      loadIndex().then(function (posts) {
+        renderResults(results, posts, input.value);
       });
     }
 
-    // Dedicated /search/ page
-    var pageInput = document.getElementById("page-search-input");
-    var pageResults = document.getElementById("page-search-results");
-    if (pageInput && pageResults) {
-      var params = new URLSearchParams(window.location.search);
-      var initialQ = params.get("q");
-      if (initialQ) pageInput.value = initialQ;
-
-      var updatePage = function () {
-        loadIndex().then(function (posts) {
-          renderPageResults(pageResults, posts, pageInput.value);
-        });
-      };
-
-      pageInput.addEventListener("input", updatePage);
-      updatePage();
-    }
+    input.addEventListener("input", update);
+    update();
   });
 })();

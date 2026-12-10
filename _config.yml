@@ -1,34 +1,28 @@
 # ==============================================================================
-# Panav — Medium-Inspired Jekyll Blog Configuration
+# Panav — Writing | Jekyll & GitHub Pages Configuration
 # ==============================================================================
 
-title: "Panav"
+title: "Panav."
 tagline: "Thoughts, ideas and observations."
-description: "Writing by Panav Payappagoudar — Amazon ML Scholar ’26, Undergraduate Researcher @ VIT-AP."
+description: "Thoughts, ideas and observations by Panav Payappagoudar."
 url: "https://panav-payappagoudar.github.io"
 baseurl: ""
 lang: en
 
-# Author & Profile (displayed in Medium-style sidebar and article byline)
 author:
   name: "Panav Payappagoudar"
   short_name: "Panav"
-  handle: "@panav-payappagoudar"
-  bio: "Amazon ML Scholar ’26 | Undergraduate Researcher @ VIT-AP | GSSoC ’25/’26 | IIT-B & Microsoft Hackathon Finalist (Top 2%)"
-  avatar: "" # Optional path e.g. "/assets/images/avatar.jpg" (falls back to P. monogram)
+  bio: "Builder and researcher exploring AI, computer vision, robotics, and software systems."
   website: "https://panav.xyz"
   github: "https://github.com/Panav-Payappagoudar"
   medium: "https://medium.com/@panav-payappagoudar"
   email: ""
 
-# Appearance defaults (light matches Medium's default canvas; reader can cycle light / dark / sepia)
 appearance:
-  default_theme: "light"
-  show_reading_progress: false
+  default_theme: "light" # light | dark | sepia
 
-# Primary profile tabs & top navigation
 nav:
-  - title: "Home"
+  - title: "Writing"
     url: "/"
   - title: "Archive"
     url: "/archive/"
@@ -38,7 +32,6 @@ nav:
     url: "/about/"
 
 # GitHub Discussions Comments (Giscus)
-# Setup instructions are in README.md
 giscus:
   enabled: false
   repo: "Panav-Payappagoudar/Panav-Payappagoudar.github.io"
@@ -50,7 +43,6 @@ giscus:
   input_position: "top"
   lang: "en"
 
-# Build & Markdown Engine (GitHub Pages native)
 permalink: /posts/:title/
 timezone: Asia/Kolkata
 markdown: kramdown

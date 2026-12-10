@@ -1,15 +1,14 @@
-# Panav — GitHub Pages Blog
+# Panav. — GitHub Pages Blog
 
-Personal blog at **[panav-payappagoudar.github.io](https://panav-payappagoudar.github.io)** built with custom Jekyll templates styled after Medium's profile and article layout.
+Personal blog at **[panav-payappagoudar.github.io](https://panav-payappagoudar.github.io)** built with custom Jekyll templates featuring a clean Medium-inspired layout, typography, and Light / Dark / Sepia reading modes.
 
 ## Structure
 
-- `_config.yml` — Author bio, social links, Medium handle, navigation tabs, and Giscus config.
-- `assets/css/themes.css` — Light (default Medium white), Dark, and Sepia color tokens.
-- `assets/css/main.css` — Top bar, 2-column profile feed + sidebar, and `680px` serif article layout.
-- `_layouts/home.html` — Profile header, underline tabs, story feed, and right author sidebar.
-- `_layouts/post.html` — Medium-style article view with sans title, serif prose, tags, author footer, and optional Giscus responses.
-- `_posts/` — Markdown articles (`YYYY-MM-DD-title.md`).
+- `_config.yml` — Site title, author details, navigation links, and optional Giscus config.
+- `assets/css/style.css` — Color palettes (Light, Dark, Sepia), Rouge syntax highlighting, layout, and typography.
+- `_layouts/` — `default.html`, `home.html`, `post.html`, and `page.html`.
+- `_includes/` — `head.html`, `header.html`, `footer.html`, `post-card.html`, `reading-time.html`, and `comments.html`.
+- `_posts/` — Markdown posts (`YYYY-MM-DD-title.md`).
 
 ## Writing a Post
 
@@ -18,16 +17,16 @@ Create a file inside `_posts/`:
 ```markdown
 ---
 title: "Post Title"
-subtitle: "Short deck shown under the title"
+subtitle: "Optional one-line summary"
 date: 2026-12-12 10:00:00 +0530
 categories: [Engineering]
-tags: [ai, robotics]
+tags: [ai, systems]
 ---
 
-Article content in Markdown.
+Write your post in Markdown here.
 ```
 
-## Enabling Responses (Giscus)
+## Enabling Comments (Giscus)
 
 1. Enable **Discussions** in repository Settings.
 2. Install the [Giscus app](https://github.com/apps/giscus).

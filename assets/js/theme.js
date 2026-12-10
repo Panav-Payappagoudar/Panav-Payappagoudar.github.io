@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var THEME_KEY = "panav-theme";
+  var THEME_KEY = "panav-blog-theme";
   var THEMES = ["light", "dark", "sepia"];
 
   var GISCUS_THEMES = {
@@ -57,7 +57,7 @@
     if (!btn) return;
     var label = theme.charAt(0).toUpperCase() + theme.slice(1);
     btn.setAttribute("title", "Theme: " + label + " (click to switch)");
-    btn.setAttribute("aria-label", "Current theme: " + label + ". Switch theme");
+    btn.setAttribute("aria-label", "Theme: " + label + ". Switch theme");
   }
 
   document.addEventListener("DOMContentLoaded", function () {

@@ -1,21 +1,9 @@
 <header class="site-header">
   <div class="header-inner">
-    <div class="header-left">
-      <a class="brand-wordmark" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} Home">{{ site.title }}</a>
-
-      <div class="header-search">
-        <svg class="header-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7.5"></circle>
-          <path d="M20 20l-3.5-3.5"></path>
-        </svg>
-        <label class="sr-only" for="header-search-input">Search</label>
-        <input type="search" id="header-search-input" class="header-search-input" placeholder="Search" autocomplete="off">
-        <div class="search-dropdown" id="header-search-dropdown" role="listbox" aria-label="Search results"></div>
-      </div>
-    </div>
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
 
     <div class="header-right">
-      <nav class="top-nav" aria-label="Primary navigation">
+      <nav class="site-nav" aria-label="Primary navigation">
         {% for item in site.nav %}
           {% assign is_active = false %}
           {% if item.url == "/" and page.url == "/" %}
@@ -23,42 +11,24 @@
           {% elsif item.url != "/" and page.url contains item.url %}
             {% assign is_active = true %}
           {% endif %}
-          <a class="top-nav-link{% if is_active %} is-active{% endif %}" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+          <a class="nav-link{% if is_active %} is-active{% endif %}" href="{{ item.url | relative_url }}">{{ item.title }}</a>
         {% endfor %}
       </nav>
 
-      <div class="header-icons">
-        <a class="header-icon-btn header-mobile-search" href="{{ '/search/' | relative_url }}" aria-label="Search" title="Search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <div class="header-tools">
+        <a class="icon-btn" href="{{ '/search/' | relative_url }}" aria-label="Search" title="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
             <path d="M20 20l-3.5-3.5"></path>
           </svg>
         </a>
 
-        <button type="button" class="header-icon-btn" id="theme-cycle-btn" aria-label="Switch reading theme" title="Switch reading theme (Light / Dark / Sepia)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="icon-btn" id="theme-cycle-btn" aria-label="Switch reading theme" title="Switch reading theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
         </button>
-
-        <a class="header-icon-btn" href="{{ '/feed.xml' | relative_url }}" aria-label="RSS Feed" title="RSS Feed">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 11a9 9 0 0 1 9 9"></path>
-            <path d="M4 4a16 16 0 0 1 16 16"></path>
-            <circle cx="5" cy="19" r="1"></circle>
-          </svg>
-        </a>
-
-        {% if site.author.website and site.author.website != "" %}
-          <a class="header-avatar-link" href="{{ '/about/' | relative_url }}" aria-label="About {{ site.author.name }}">
-            {% if site.author.avatar and site.author.avatar != "" %}
-              <img src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}">
-            {% else %}
-              P
-            {% endif %}
-          </a>
-        {% endif %}
       </div>
     </div>
   </div>

@@ -28,54 +28,28 @@
   function initTopicFilters() {
     var filterWrap = document.getElementById("home-tag-filters");
     var postList = document.getElementById("home-post-list");
-    var filterBar = document.getElementById("active-filter-bar");
-    var filterName = document.getElementById("active-filter-name");
-    var clearBtn = document.getElementById("clear-filter-btn");
-
     if (!filterWrap || !postList) return;
 
-    var pills = filterWrap.querySelectorAll("[data-filter]");
-    var cards = postList.querySelectorAll(".story-row");
-    var activeFilter = null;
+    var buttons = filterWrap.querySelectorAll("[data-filter]");
+    var rows = postList.querySelectorAll(".story-row");
 
-    function applyFilter(slug, label) {
-      activeFilter = slug;
-      pills.forEach(function (pill) {
-        pill.classList.toggle("is-active", pill.getAttribute("data-filter") === slug);
-      });
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var filter = btn.getAttribute("data-filter");
+        buttons.forEach(function (b) {
+          b.classList.toggle("is-active", b === btn);
+        });
 
-      cards.forEach(function (card) {
-        if (!slug) {
-          card.classList.remove("is-hidden");
-          return;
-        }
-        var tags = (card.getAttribute("data-tags") || "").split(/\s+/).filter(Boolean);
-        card.classList.toggle("is-hidden", tags.indexOf(slug) === -1);
-      });
-
-      if (filterBar && filterName) {
-        filterBar.classList.toggle("is-visible", Boolean(slug));
-        filterName.textContent = label || slug || "";
-      }
-    }
-
-    pills.forEach(function (pill) {
-      pill.addEventListener("click", function () {
-        var slug = pill.getAttribute("data-filter");
-        var label = pill.getAttribute("data-label") || pill.textContent;
-        if (activeFilter === slug) {
-          applyFilter(null, "");
-        } else {
-          applyFilter(slug, label);
-        }
+        rows.forEach(function (row) {
+          if (filter === "all") {
+            row.classList.remove("is-hidden");
+            return;
+          }
+          var tags = (row.getAttribute("data-tags") || "").split(/\s+/).filter(Boolean);
+          row.classList.toggle("is-hidden", tags.indexOf(filter) === -1);
+        });
       });
     });
-
-    if (clearBtn) {
-      clearBtn.addEventListener("click", function () {
-        applyFilter(null, "");
-      });
-    }
   }
 
   function enhanceCodeBlocks() {
@@ -84,9 +58,7 @@
 
     var blocks = prose.querySelectorAll("div.highlighter-rouge, pre");
     blocks.forEach(function (block) {
-      if (block.tagName.toLowerCase() === "pre" && block.closest("div.highlighter-rouge")) {
-        return;
-      }
+      if (block.tagName.toLowerCase() === "pre" && block.closest("div.highlighter-rouge")) return;
       if (block.closest(".code-block-wrap")) return;
 
       var pre = block.tagName.toLowerCase() === "pre" ? block : block.querySelector("pre");
@@ -119,24 +91,16 @@
     });
   }
 
-  function initCopyLinkButtons() {
+  function initShareButtons() {
     document.querySelectorAll(".copy-link-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var url = btn.getAttribute("data-url") || window.location.href;
         copyText(url, function () {
-          var label = btn.querySelector("span");
-          if (label) {
-            var prev = label.textContent;
-            label.textContent = "Copied";
-            setTimeout(function () {
-              label.textContent = prev;
-            }, 1500);
-          } else {
-            btn.style.color = "var(--accent)";
-            setTimeout(function () {
-              btn.style.color = "";
-            }, 1500);
-          }
+          var prev = btn.textContent;
+          btn.textContent = "Link copied";
+          setTimeout(function () {
+            btn.textContent = prev;
+          }, 1600);
         });
       });
     });
@@ -145,6 +109,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     initTopicFilters();
     enhanceCodeBlocks();
-    initCopyLinkButtons();
+    initShareButtons();
   });
 })();

@@ -4,11 +4,9 @@
   {% include head.html %}
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
   {% include header.html %}
 
-  <main id="main-content">
+  <main class="container">
     {{ content }}
   </main>
 
@@ -16,12 +14,11 @@
 
   <script>
     window.BLOG_CONFIG = {
-      searchUrl: {{ '/search.json' | relative_url | jsonify }},
-      defaultTheme: {{ site.appearance.default_theme | default: 'light' | jsonify }}
+      searchUrl: {{ '/search.json' | relative_url | jsonify }}
     };
   </script>
-  <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
-  <script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>
-  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script src="{{ '/assets/js/search.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

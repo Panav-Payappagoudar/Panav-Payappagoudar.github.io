@@ -6,25 +6,6 @@
 {% endfor %}
 
 <article class="story-row" data-tags="{{ tag_slugs | strip }}">
-  <div class="story-kicker">
-    <span class="story-kicker-avatar" aria-hidden="true">
-      {% if site.author.avatar and site.author.avatar != "" %}
-        <img src="{{ site.author.avatar | relative_url }}" alt="">
-      {% else %}
-        P
-      {% endif %}
-    </span>
-    <span class="story-kicker-author">{{ post.author | default: site.author.name }}</span>
-    {% if post.categories and post.categories.size > 0 %}
-      <span>in</span>
-      <span class="story-kicker-author">{{ post.categories.first }}</span>
-    {% endif %}
-    {% if post.featured %}
-      <span>&middot;</span>
-      <span>Pinned</span>
-    {% endif %}
-  </div>
-
   <div class="story-grid">
     <div class="story-body">
       <a href="{{ post.url | relative_url }}">
@@ -41,23 +22,12 @@
     {% endif %}
   </div>
 
-  <div class="story-footer">
-    <div class="story-meta">
-      {% if post.tags and post.tags.size > 0 %}
-        <a class="topic-pill" href="{{ '/tags/' | relative_url }}#{{ post.tags.first | slugify }}">{{ post.tags.first }}</a>
-      {% endif %}
-      <span>{% include reading-time.html content=post.content %}</span>
-      <span>&middot;</span>
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-    </div>
-
-    <div class="story-actions">
-      <button type="button" class="story-action-btn copy-link-btn" data-url="{{ post.url | absolute_url }}" aria-label="Copy link to article" title="Copy link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-        </svg>
-      </button>
-    </div>
+  <div class="story-meta">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    <span>&middot;</span>
+    <span>{% include reading-time.html content=post.content %}</span>
+    {% if post.tags and post.tags.size > 0 %}
+      <a class="topic-pill" href="{{ '/tags/' | relative_url }}#{{ post.tags.first | slugify }}">{{ post.tags.first }}</a>
+    {% endif %}
   </div>
 </article>
